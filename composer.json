@@ -1,0 +1,13 @@
+{
+    "name": "axon/phone-numbers-app",
+    "description": "Phone numbers categorization application",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "require": {
+        "php": "8.4"
+    }
+}
