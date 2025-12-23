@@ -81,23 +81,7 @@ Or generate autoloader only:
 composer dump-autoload
 ```
 
-### Step 3: Initialize the Database
-
-Run the database initialization script to create the SQLite database with sample data:
-
-```bash
-php database/init.php
-```
-
-**Expected Output:**
-```
-Removed existing database.
-Created customer table.
-Inserted 41 sample records.
-Database initialized successfully at: /path/to/database/sample.db
-```
-
-### Step 4: Start the Development Server
+### Step 3: Start the Development Server
 
 Using PHP's built-in server:
 
@@ -105,7 +89,7 @@ Using PHP's built-in server:
 php -S localhost:8000 -t public
 ```
 
-### Step 5: Access the Application
+### Step 4: Access the Application
 
 Open your web browser and navigate to:
 
@@ -151,25 +135,6 @@ http://localhost:8000
 - Click page numbers for direct navigation
 - Use **«** (First) and **»** (Last) for quick navigation
 - Enter a page number in the "Go to page" input for direct access
-
-### Keyboard Shortcuts
-
-| Shortcut | Action |
-|----------|--------|
-| `Alt + C` | Focus country filter |
-| `Alt + S` | Focus state filter |
-| `Alt + R` | Reset all filters |
-| `←` / `→` | Previous / Next page |
-| `↑` / `↓` | Navigate table rows |
-| `Enter` | Select focused row |
-
-### Copying Phone Numbers
-
-- Hover over any phone number to reveal the copy button (📋)
-- Click to copy the full phone number to clipboard
-- A notification confirms the copy action
-
----
 
 ## 📁 Project Structure
 
@@ -223,7 +188,6 @@ phone-numbers-app/
 │       └── pagination.php           # Pagination controls
 │
 ├── database/
-│   ├── init.php                     # Database setup script
 │   └── sample.db                    # SQLite database (generated)
 │
 ├── vendor/
@@ -422,29 +386,7 @@ private const ITEMS_PER_PAGE = 20; // Change from 10 to 20
 - [ ] Pagination navigates correctly
 - [ ] Filters persist during pagination
 - [ ] Reset filters works
-- [ ] Copy to clipboard works
-- [ ] Mobile responsive layout works
-- [ ] Keyboard navigation works
 
-### Running with Different Data
-
-Edit `database/init.php` to add custom test data:
-
-```php
-$sampleData = [
-    ['Test User', '(237) 699123456'],  // Valid Cameroon
-    ['Test User', '(237) 199123456'],  // Invalid Cameroon
-    // Add more test cases
-];
-```
-
-Then reinitialize:
-
-```bash
-php database/init.php
-```
-
----
 
 ## ❓ Troubleshooting
 
@@ -493,23 +435,3 @@ ini_set('display_errors', '1');
 1. Check PHP error logs: `tail -f /var/log/php_errors.log`
 2. Enable debug mode in `index.php`
 3. Verify database has data: `sqlite3 database/sample.db "SELECT COUNT(*) FROM customer;"`
-
----
-
-## 📄 License
-
-This project was created as a recruitment exercise for AXON.
-
----
-
-## 👨‍💻 Author
-
-Created as part of the AXON recruitment process.
-
----
-
-## 🙏 Acknowledgments
-
-- AXON for providing the exercise requirements
-- PHP community for excellent documentation
-- SQLite for lightweight database solution
